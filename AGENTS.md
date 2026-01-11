@@ -1,45 +1,43 @@
 # AGENTS.md
 
-## Project stack (do not change without asking)
-
+## Project constraints (always)
 - Rails 8.1.x
 - DB: SQLite (dev/test)
-- JS: importmap-rails (no jsbundling)
-- CSS: tailwindcss-rails
-- Hotwire: turbo-rails + stimulus-rails
-- Tests: Minitest (no RSpec)
+- CSS: Tailwind (tailwindcss-rails)
+- JS: importmaps (no jsbundling)
+- Hotwire/Turbo-first (server-rendered by default)
 
 ## Working agreements
 
 - Prefer small, reviewable diffs. Avoid drive-by refactors.
+- When starting new tasks, if the current branch is `main`, create a branch (`feature/[meaningful-name]`). Otherwise, confirm if changes should be made on the current branch or if you need to checkout to another branch first. When switching to a new feature branch, you do not need to ask permission. 
 - Ask before:
   - adding new production dependencies,
   - changing authentication flows,
   - introducing new architectural patterns (service objects, event buses, etc.).
 - Don’t run destructive commands (e.g., dropping DBs) unless explicitly requested.
-
-## Commands to run (local + CI parity)
-
-- Tests: `bin/test` (or `bin/rails test`)
-- Lint: `bin/lint` (rubocop)
-- Security: `bin/security` (brakeman + bundler-audit)
-- Full check: `bin/ci` (lint + security + test)
-
-When you modify behavior:
-
+- Before finishing, run: `bin/ci` (or at least `bin/rails test`) and fix failures.
+- Summarize: what changed + how to test manually.
 - Add/adjust tests (system tests for UI changes, unit tests for logic).
 
-## Rails conventions
+## Testing
+- Use Minitest (no RSpec).
+- Default to model tests + ActionDispatch::IntegrationTest for request-level behavior.
+- Do not add system tests unless explicitly requested.
+- Prefer/maintain a shared test helper `sign_in_as(user)` for authenticated requests.
 
-- Keep controllers thin; push logic into models or small POROs where needed.
-- Use Rails helpers/partials for view reuse.
-- Use Turbo-friendly patterns (Turbo Frames/Streams); avoid heavy custom JS unless necessary.
+## Auth & authorization
+- App features beyond auth require login (follow existing pattern used by Settings/Dashboard).
+- For user-owned resources: always scope through current user:
+  - `current_user.<association>.find(params[:id])` for member actions.
+- Cross-user access should not leak existence (404 preferred).
 
 ## UI conventions
-
 - Tailwind-only styling.
-- Make pages mobile-first and Turbo Native-friendly (simple navigation, minimal JS).
-- Ensure flash messages render consistently via shared partial(s).
+- Turbo Native mode hides the web navbar; therefore global actions must exist in-page:
+  - signed-in hub page provides primary navigation
+  - Settings page provides Sign out
+- Avoid heavy JS; prefer Rails partials/helpers.
 
 ## Deliverables per task
 
