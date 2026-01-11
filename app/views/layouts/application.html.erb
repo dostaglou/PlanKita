@@ -24,7 +24,7 @@
   </head>
 
   <body class="min-h-screen bg-slate-50 text-slate-900">
-    <%= render "shared/nav" %>
+    <%= render "shared/nav" unless turbo_native_app? %>
     <div class="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8">
       <%= render "shared/flash" %>
       <main class="py-8">
