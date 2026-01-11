@@ -9,11 +9,27 @@
   </div>
 
   <% if signed_in %>
-    <%= render "shared/empty_state",
-      title: "You are signed in",
-      description: "Your dashboard is ready for the first plan or reminder.",
-      action_text: "Go to dashboard",
-      action_path: dashboard_path %>
+    <section class="space-y-4">
+      <div>
+        <h2 class="text-xl font-semibold text-slate-900">Welcome back</h2>
+        <p class="mt-2 text-sm text-slate-600">Pick where you want to go next.</p>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-3">
+        <%= link_to dashboard_path, class: "rounded-xl border border-slate-200 bg-white px-4 py-5 shadow-sm hover:border-slate-300" do %>
+          <h3 class="text-base font-semibold text-slate-900">Dashboard</h3>
+          <p class="mt-2 text-sm text-slate-600">Your plans and reminders.</p>
+        <% end %>
+        <%= link_to calendar_path, class: "rounded-xl border border-slate-200 bg-white px-4 py-5 shadow-sm hover:border-slate-300" do %>
+          <h3 class="text-base font-semibold text-slate-900">Calendar</h3>
+          <p class="mt-2 text-sm text-slate-600">See what is coming up next.</p>
+        <% end %>
+        <%= link_to settings_path, class: "rounded-xl border border-slate-200 bg-white px-4 py-5 shadow-sm hover:border-slate-300" do %>
+          <h3 class="text-base font-semibold text-slate-900">Settings</h3>
+          <p class="mt-2 text-sm text-slate-600">Update account details and sign out.</p>
+        <% end %>
+      </div>
+    </section>
   <% else %>
     <%= render "shared/empty_state",
       title: "Start with the basics",

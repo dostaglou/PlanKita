@@ -15,5 +15,7 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   get "dashboard" => "dashboard#index"
+  get "calendar" => "calendar#index"
+  get "settings" => "settings#show"
   root "home#index"
 end

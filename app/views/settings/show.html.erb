@@ -1,0 +1,31 @@
+<% user = Current.user %>
+
+<div class="space-y-6">
+  <div>
+    <h1 class="text-2xl font-semibold text-slate-900">Account / Settings</h1>
+    <p class="mt-2 text-sm text-slate-600">Manage your account details and sign out when you are done.</p>
+  </div>
+
+  <section class="rounded-xl border border-slate-200 bg-white px-5 py-4 shadow-sm">
+    <dl class="space-y-3 text-sm">
+      <div>
+        <dt class="font-medium text-slate-700">Email</dt>
+        <dd class="text-slate-600"><%= user.email_address %></dd>
+      </div>
+      <% if user.username.present? %>
+        <div>
+          <dt class="font-medium text-slate-700">Username</dt>
+          <dd class="text-slate-600"><%= user.username %></dd>
+        </div>
+      <% end %>
+    </dl>
+  </section>
+
+  <section class="rounded-xl border border-rose-200 bg-rose-50 px-5 py-4">
+    <h2 class="text-base font-semibold text-rose-800">Sign out</h2>
+    <p class="mt-2 text-sm text-rose-800">Sign out of your account on this device.</p>
+    <div class="mt-4">
+      <%= button_to "Sign out", session_path, method: :delete, class: "w-full rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800 sm:w-auto", form: { class: "inline" } %>
+    </div>
+  </section>
+</div>
