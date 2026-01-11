@@ -1,0 +1,24 @@
+<% signed_in = authenticated? %>
+
+<div class="space-y-8">
+  <div>
+    <h1 class="text-3xl font-semibold tracking-tight text-slate-900">Plan Kita</h1>
+    <p class="mt-2 max-w-xl text-base text-slate-600">
+      A calm home for shared plans, routines, and the daily details that keep everyone on track.
+    </p>
+  </div>
+
+  <% if signed_in %>
+    <%= render "shared/empty_state",
+      title: "You are signed in",
+      description: "Your dashboard is ready for the first plan or reminder.",
+      action_text: "Go to dashboard",
+      action_path: dashboard_path %>
+  <% else %>
+    <%= render "shared/empty_state",
+      title: "Start with the basics",
+      description: "Sign in to begin shaping the planning space for your household.",
+      action_text: "Sign in",
+      action_path: new_session_path %>
+  <% end %>
+</div>

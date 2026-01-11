@@ -1,0 +1,16 @@
+<% title = local_assigns.fetch(:title, "Nothing here yet") %>
+<% description = local_assigns.fetch(:description, nil) %>
+<% action_text = local_assigns[:action_text] %>
+<% action_path = local_assigns[:action_path] %>
+
+<section class="rounded-xl border border-dashed border-slate-300 bg-white px-6 py-8 text-center shadow-sm">
+  <h2 class="text-xl font-semibold text-slate-900"><%= title %></h2>
+  <% if description.present? %>
+    <p class="mt-2 text-sm text-slate-600"><%= description %></p>
+  <% end %>
+  <% if action_text && action_path %>
+    <div class="mt-5">
+      <%= link_to action_text, action_path, class: "inline-flex items-center justify-center rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800" %>
+    </div>
+  <% end %>
+</section>

@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+bundle exec brakeman -q "$@"
+bundle exec bundler-audit check --update "$@"

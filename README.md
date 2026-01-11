@@ -1,24 +1,16 @@
-# README
+# Plan Kita
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+## Setup
 
-Things you may want to cover:
+- `bin/setup`
 
-* Ruby version
+## Development
 
-* System dependencies
+- `bin/dev`
 
-* Configuration
+## Quality checks
 
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+- `bin/test`
+- `bin/lint`
+- `bin/security`
+- `bin/ci`
