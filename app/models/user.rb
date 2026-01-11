@@ -5,6 +5,7 @@
 #  id              :integer          not null, primary key
 #  email_address   :string           not null
 #  password_digest :string           not null
+#  username        :string
 #  created_at      :datetime         not null
 #  updated_at      :datetime         not null
 #
@@ -17,4 +18,10 @@ class User < ApplicationRecord
   has_many :sessions, dependent: :destroy
 
   normalizes :email_address, with: ->(e) { e.strip.downcase }
+  normalizes :username, with: ->(u) { u.to_s.strip }
+
+  validates :username,
+    presence: true,
+    length: { in: 3..30 },
+    format: { with: /\A[A-Za-z0-9_]+\z/, message: "only allows letters, numbers, and underscores", allow_blank: false }
 end
