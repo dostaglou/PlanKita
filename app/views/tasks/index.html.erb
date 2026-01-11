@@ -1,0 +1,44 @@
+<div class="space-y-6">
+  <div>
+    <h1 class="text-2xl font-semibold text-slate-900">Tasks</h1>
+    <p class="mt-2 text-sm text-slate-600">Quickly capture to-dos and keep the inbox tidy.</p>
+  </div>
+
+  <%= turbo_frame_tag "tasks_panel" do %>
+    <%= render "tasks/form", task: @task, show_completed: @show_completed %>
+
+    <div class="space-y-6">
+      <section class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-semibold text-slate-900">Inbox</h2>
+          <% if @show_completed %>
+            <%= link_to "Hide completed", tasks_path, class: "text-sm text-slate-600 hover:text-slate-900", data: { turbo_frame: "tasks_panel", turbo_action: "replace" } %>
+          <% else %>
+            <%= link_to "Show completed", tasks_path(show_completed: "1"), class: "text-sm text-slate-600 hover:text-slate-900", data: { turbo_frame: "tasks_panel", turbo_action: "replace" } %>
+          <% end %>
+        </div>
+
+        <div id="tasks" class="divide-y divide-slate-200 rounded-lg border border-slate-200 bg-white">
+          <% if @incomplete_tasks.any? %>
+            <%= render partial: "tasks/task", collection: @incomplete_tasks, as: :task, locals: { show_completed: @show_completed } %>
+          <% else %>
+            <p id="tasks_empty_state" class="px-4 py-4 text-sm text-slate-500">No tasks yet. Add one above.</p>
+          <% end %>
+        </div>
+      </section>
+
+      <% if @show_completed %>
+        <section class="space-y-3">
+          <h2 class="text-base font-semibold text-slate-900">Completed</h2>
+          <div id="completed_tasks" class="divide-y divide-slate-200 rounded-lg border border-slate-200 bg-white">
+            <% if @completed_tasks.any? %>
+              <%= render partial: "tasks/task", collection: @completed_tasks, as: :task, locals: { show_completed: @show_completed } %>
+            <% else %>
+              <p id="completed_tasks_empty_state" class="px-4 py-4 text-sm text-slate-500">Nothing completed yet.</p>
+            <% end %>
+          </div>
+        </section>
+      <% end %>
+    </div>
+  <% end %>
+</div>

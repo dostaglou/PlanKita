@@ -15,10 +15,14 @@
         <p class="mt-2 text-sm text-slate-600">Pick where you want to go next.</p>
       </div>
 
-      <div class="grid gap-4 sm:grid-cols-3">
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <%= link_to dashboard_path, class: "rounded-xl border border-slate-200 bg-white px-4 py-5 shadow-sm hover:border-slate-300" do %>
           <h3 class="text-base font-semibold text-slate-900">Dashboard</h3>
           <p class="mt-2 text-sm text-slate-600">Your plans and reminders.</p>
+        <% end %>
+        <%= link_to tasks_path, class: "rounded-xl border border-slate-200 bg-white px-4 py-5 shadow-sm hover:border-slate-300" do %>
+          <h3 class="text-base font-semibold text-slate-900">Tasks</h3>
+          <p class="mt-2 text-sm text-slate-600">Quick capture for everyday to-dos.</p>
         <% end %>
         <%= link_to calendar_path, class: "rounded-xl border border-slate-200 bg-white px-4 py-5 shadow-sm hover:border-slate-300" do %>
           <h3 class="text-base font-semibold text-slate-900">Calendar</h3>
