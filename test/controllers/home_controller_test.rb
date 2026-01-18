@@ -7,9 +7,10 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     get root_path
 
     assert_response :success
-    assert_includes response.body, "href=\"#{dashboard_path}\""
     assert_includes response.body, "href=\"#{tasks_path}\""
     assert_includes response.body, "href=\"#{calendar_path}\""
+    assert_includes response.body, "href=\"#{events_path}\""
+    assert_includes response.body, "href=\"#{dashboard_path}\""
     assert_includes response.body, "href=\"#{settings_path}\""
   end
 end

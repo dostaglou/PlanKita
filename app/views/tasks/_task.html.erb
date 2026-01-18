@@ -1,5 +1,8 @@
 <% completed = task.completed_at? %>
 
+<% schedule_date = task.due_on || Time.zone.today %>
+<% schedule_starts_at = Time.zone.local(schedule_date.year, schedule_date.month, schedule_date.day, 9) %>
+
 <div id="<%= dom_id(task) %>" class="flex items-center justify-between gap-3 px-4 py-3">
   <div class="flex items-center gap-3">
     <%= button_to task_path(task),
@@ -18,11 +21,19 @@
     </div>
   </div>
 
-  <%= button_to "Delete",
-    task_path(task),
-    method: :delete,
-    params: { show_completed: (show_completed ? "1" : nil) },
-    data: { turbo_confirm: "Delete this task?" },
-    form: { class: "inline" },
-    class: "text-sm text-rose-600 hover:text-rose-500" %>
+  <div class="flex items-center gap-3 text-sm">
+    <%= link_to "Schedule",
+      new_event_path(event: { title: task.title, starts_at: schedule_starts_at, all_day: "1", time_zone: Time.zone.name }),
+      class: "text-slate-600 hover:text-slate-900" %>
+    <%= link_to "Edit",
+      edit_task_path(task, show_completed: (show_completed ? "1" : nil)),
+      class: "text-slate-600 hover:text-slate-900" %>
+    <%= button_to "Delete",
+      task_path(task),
+      method: :delete,
+      params: { show_completed: (show_completed ? "1" : nil) },
+      data: { turbo_confirm: "Delete this task?" },
+      form: { class: "inline" },
+      class: "text-rose-600 hover:text-rose-500" %>
+  </div>
 </div>

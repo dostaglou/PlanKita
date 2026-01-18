@@ -1,0 +1,67 @@
+<div class="space-y-6">
+  <div class="flex items-start justify-between gap-4">
+    <div>
+      <h1 class="text-2xl font-semibold text-slate-900">Calendar</h1>
+      <p class="mt-2 text-sm text-slate-600">Month view for planning ahead.</p>
+    </div>
+    <div class="flex items-center gap-2 text-sm">
+      <%= link_to "Today",
+        calendar_path,
+        class: "text-slate-600 hover:text-slate-900" %>
+      <%= link_to "Prev",
+        calendar_path(date: @prev_month),
+        class: "text-slate-600 hover:text-slate-900" %>
+      <%= link_to "Next",
+        calendar_path(date: @next_month),
+        class: "text-slate-600 hover:text-slate-900" %>
+    </div>
+  </div>
+
+  <div class="flex items-center justify-between">
+    <h2 class="text-lg font-semibold text-slate-900"><%= @date.strftime("%B %Y") %></h2>
+    <div class="flex items-center gap-3 text-sm">
+      <%= link_to "Day view",
+        calendar_day_path(date: @date),
+        class: "text-slate-600 hover:text-slate-900" %>
+      <%= link_to "New event",
+        new_event_path,
+        class: "rounded-md bg-blue-600 px-3.5 py-2 text-white font-medium hover:bg-blue-500" %>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-7 gap-2 text-xs font-semibold text-slate-500">
+    <% Date::ABBR_DAYNAMES.each do |day_name| %>
+      <div class="text-center"><%= day_name %></div>
+    <% end %>
+  </div>
+
+  <div class="grid grid-cols-7 gap-px overflow-hidden rounded-lg border border-slate-200 bg-slate-200">
+    <% @days.each do |day| %>
+      <% day_events = @events_by_date[day] || [] %>
+      <% in_month = day.month == @date.month %>
+      <% is_today = day == Time.zone.today %>
+      <% cell_classes = "min-h-[96px] bg-white px-2 py-2 text-sm text-slate-900" %>
+      <% cell_classes = "#{cell_classes} text-slate-400" unless in_month %>
+      <% cell_classes = "#{cell_classes} ring-1 ring-blue-600" if is_today %>
+
+      <%= link_to calendar_day_path(date: day), class: cell_classes do %>
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold"><%= day.day %></span>
+          <% if day_events.any? %>
+            <span class="text-xs text-slate-500"><%= pluralize(day_events.size, "event") %></span>
+          <% end %>
+        </div>
+
+        <% day_events.first(2).each do |event| %>
+          <div class="mt-1 truncate text-[10px] text-slate-600">
+            <%= event.title %>
+          </div>
+        <% end %>
+
+        <% if day_events.size > 2 %>
+          <div class="mt-1 text-[10px] text-slate-500">+<%= day_events.size - 2 %> more</div>
+        <% end %>
+      <% end %>
+    <% end %>
+  </div>
+</div>

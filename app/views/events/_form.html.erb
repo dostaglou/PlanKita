@@ -1,0 +1,63 @@
+<%= form_with model: event, class: "space-y-4" do |form| %>
+  <% if event.errors.any? %>
+    <div class="rounded-md border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
+      <p class="font-medium">Please fix the following:</p>
+      <ul class="mt-2 list-disc pl-5">
+        <% event.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :title, class: "text-sm font-medium text-slate-700" %>
+    <%= form.text_field :title,
+      required: true,
+      autofocus: true,
+      class: "mt-1 block w-full rounded-md border border-gray-400 px-3 py-2 shadow-sm focus:outline-blue-600" %>
+  </div>
+
+  <div>
+    <%= form.label :description, class: "text-sm font-medium text-slate-700" %>
+    <%= form.text_area :description,
+      rows: 3,
+      class: "mt-1 block w-full rounded-md border border-gray-400 px-3 py-2 shadow-sm focus:outline-blue-600" %>
+  </div>
+
+  <div>
+    <%= form.label :location, class: "text-sm font-medium text-slate-700" %>
+    <%= form.text_field :location,
+      class: "mt-1 block w-full rounded-md border border-gray-400 px-3 py-2 shadow-sm focus:outline-blue-600" %>
+  </div>
+
+  <div class="grid gap-3 sm:grid-cols-2">
+    <div>
+      <%= form.label :starts_at, "Starts", class: "text-sm font-medium text-slate-700" %>
+      <%= form.datetime_local_field :starts_at,
+        required: true,
+        class: "mt-1 block w-full rounded-md border border-gray-400 px-3 py-2 shadow-sm focus:outline-blue-600" %>
+    </div>
+    <div>
+      <%= form.label :ends_at, "Ends", class: "text-sm font-medium text-slate-700" %>
+      <%= form.datetime_local_field :ends_at,
+        class: "mt-1 block w-full rounded-md border border-gray-400 px-3 py-2 shadow-sm focus:outline-blue-600" %>
+    </div>
+  </div>
+
+  <div class="flex items-center gap-2">
+    <%= form.check_box :all_day, class: "h-4 w-4 rounded border border-gray-400" %>
+    <%= form.label :all_day, "All day", class: "text-sm text-slate-700" %>
+  </div>
+
+  <div>
+    <%= form.label :time_zone, "Time zone", class: "text-sm font-medium text-slate-700" %>
+    <%= form.time_zone_select :time_zone, nil, { include_blank: true },
+      { class: "mt-1 block w-full rounded-md border border-gray-400 px-3 py-2 shadow-sm focus:outline-blue-600" } %>
+  </div>
+
+  <div class="flex items-center gap-3">
+    <%= form.submit class: "rounded-md bg-blue-600 px-3.5 py-2.5 text-white font-medium hover:bg-blue-500" %>
+    <%= link_to "Cancel", events_path, class: "text-sm text-slate-600 hover:text-slate-900" %>
+  </div>
+<% end %>

@@ -1,5 +1,5 @@
 class TasksController < ApplicationController
-  before_action :set_task, only: [ :update, :destroy ]
+  before_action :set_task, only: [ :edit, :update, :destroy ]
 
   def index
     @task = build_task
@@ -35,6 +35,10 @@ class TasksController < ApplicationController
         end
       end
     end
+  end
+
+  def edit
+    @show_completed = params[:show_completed].present?
   end
 
   def update
